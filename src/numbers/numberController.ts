@@ -83,10 +83,6 @@ export class NumberController extends Controller {
         return response
     }
 
-
-    // below is dhruv's code
-
-    
     // user to which the number belongs
     // status is true if number is  unassigned
     // status is false if number is assigned to a user
@@ -94,12 +90,12 @@ export class NumberController extends Controller {
     // add user name field as a migration to the phone numbers table using alter table command
 
 
-    @Get("/with_user")
-    @SuccessResponse("200","List of Numbers with Usernames")
-    @Response("500","Internal Server Error")
-    public async getNumbersWithUser(): Promise<NewNumberResponse[]> {
-        return await new NumberService().getNumbersWithUser();
-    }
+    // @Get("/all")
+    // @SuccessResponse("200","List of Numbers with Usernames")
+    // @Response("500","Internal Server Error")
+    // public async getNumbersWithUser(): Promise<NewNumberResponse[]> {
+    //     return await new NumberService().getAllNumbers();
+    // }
 
     @Get("/unassigned")
     @SuccessResponse("200","List of unassigned numbers")
@@ -107,6 +103,5 @@ export class NumberController extends Controller {
     public async getUnassignedNumbers(): Promise<NumberResponse[]> {
         return await new NumberService().getUnassignedNumbers();
     }
-
 
 }

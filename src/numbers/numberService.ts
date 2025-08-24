@@ -41,6 +41,7 @@ export class NumberService {
       id: inserted.id,
       phoneNumber: inserted.phoneNumber,
       status: inserted.status === true,
+      email: inserted.email
     };
 
     return response;
@@ -61,9 +62,10 @@ export class NumberService {
       .where(eq(phoneNumbersTable.phoneNumber,data.phoneNumber)).returning();
 
       const response: NumberResponse = {
-      id: updated[0].id,
-      phoneNumber: updated[0].phoneNumber,
-      status: updated[0].status,
+        id: updated[0].id,
+        phoneNumber: updated[0].phoneNumber,
+        status: updated[0].status,
+        email: updated[0].email,
       };
       return response
     }
@@ -80,16 +82,13 @@ export class NumberService {
       id:result[0].id,
       phoneNumber:result[0].phoneNumber,
       status:result[0].status,
+      email: result[0].email
     }
     return res
   }
 
-
-  // get a single phone number
-
-  public async getNumbersWithUser():Promise<NewNumberResponse[]>{
+  public async getAllNumbers():Promise<NumberResponse[]>{
     const result=await db.select().from(phoneNumbersTable)
-    // return the result
     return result.map((row)=>({
       id: row.id,
       phoneNumber: row.phoneNumber,
@@ -98,7 +97,6 @@ export class NumberService {
     }))
   }
 
-  // get unassigned phone numbers
   public async getUnassignedNumbers():Promise<NumberResponse[]>{
     const result=await db
                         .select()
@@ -110,7 +108,8 @@ export class NumberService {
     return result.map((row)=>({
       id:row.id,
       phoneNumber:row.phoneNumber,
-      status:row.status
+      status:row.status,
+      email: row.email
     }))
   }
 
@@ -125,18 +124,19 @@ export class NumberService {
       id: row.id,
       phoneNumber: row.phoneNumber,
       status: row.status,
+      email: row.email
     }));
   }
 
-  public async getAllNumbers(): Promise<NumberResponse[]> {
-    const result = await db.select().from(phoneNumbersTable);
+  // public async getAllNumbers(): Promise<NumberResponse[]> {
+  //   const result = await db.select().from(phoneNumbersTable);
 
-    return result.map((row) => ({
-      id: row.id,
-      phoneNumber: row.phoneNumber,
-      status: row.status,
-    }));
-  }
+  //   return result.map((row) => ({
+  //     id: row.id,
+  //     phoneNumber: row.phoneNumber,
+  //     status: row.status,
+  //   }));
+  // }
 
   public async delete(phoneNumber: string): Promise<NumberResponse | undefined> {
     const exists = await this.exists(phoneNumber)
@@ -153,6 +153,7 @@ export class NumberService {
       id: deleted.id,
       phoneNumber: deleted.phoneNumber,
       status: deleted.status === true,
+      email: deleted.email
     };
 
     return response
